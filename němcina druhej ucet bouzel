@@ -1,0 +1,70 @@
+const slovicka = {
+  "velikost": "die Größe",
+  "die Größe": "velikost",
+  "materiál": "das Material",
+  "das Material": "materiál",
+  "živý, živoucí": "lebendig",
+  "lebendig": "živý, živoucí",
+  "mladý": "jung",
+  "jung": "mladý",
+  "starý": "alt",
+  "alt": "starý",
+  "nový": "neu",
+  "neu": "nový",
+  "velký": "groß",
+  "groß": "velký",
+  "malý": "klein",
+  "klein": "malý",
+  "krátký, krátce": "kurz",
+  "kurz": "krátký, krátce",
+  "dlouhý, dlouze": "lang",
+  "lang": "dlouhý, dlouze",
+  "těžký": "schwer",
+  "schwer": "těžký",
+  "lehký, snadný": "leicht",
+  "leicht": "lehký, snadný",
+  "měkký": "weich",
+  "weich": "měkký",
+  "tvrdý": "hart",
+  "hart": "tvrdý",
+
+};
+
+function napovezWocabee() {
+  const question = document.querySelector('#q_word')?.innerText?.trim().toLowerCase();
+  const answer = slovicka[question];
+
+  if (answer) {
+    let el = document.getElementById('napovedaWoca');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'napovedaWoca';
+      el.style.position = 'fixed';
+      el.style.bottom = '20px';
+      el.style.left = '20px';
+      el.style.background = '#222';
+      el.style.color = 'lime';
+      el.style.padding = '10px 20px';
+      el.style.fontSize = '24px';
+      el.style.fontWeight = 'bold';
+      el.style.zIndex = 9999;
+      el.style.borderRadius = '10px';
+      document.body.appendChild(el);
+    }
+    el.textContent = `👉 Odpověď: ${answer}`;
+  } else {
+    console.log("❌ Neznám překlad:", question);
+  }
+}
+
+setInterval(napovezWocabee, 2000);
+
+// 🔥 Toggle viditelnosti po stisku ;
+document.addEventListener("keydown", (e) => {
+  if (e.key === ";") {
+    const el = document.getElementById("napovedaWoca");
+    if (el) {
+      el.style.display = (el.style.display === "none") ? "block" : "none";
+    }
+  }
+});
